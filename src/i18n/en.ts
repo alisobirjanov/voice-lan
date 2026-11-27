@@ -84,5 +84,12 @@ export const en: Record<Key, string> = {
   'mic.echo': 'Echo cancellation',
   'mic.echoHint': 'Needed if sound comes from speakers rather than headphones.',
   'mic.agc': 'Auto gain',
-  'mic.agcHint': 'Evens out your voice volume. Turn it off if the volume "drifts".'
+  'mic.agcHint': 'Evens out your voice volume. Turn it off if the volume "drifts".',
+
+  'update.installing': 'Updating to version {version}…',
+  'update.installingHint': 'The app will restart by itself.',
+  'update.available': 'Version {version} is out',
+  'update.install': 'Update',
+  'update.afterParty': 'after you leave the party',
+  'update.failed': "Couldn't update — still running the current version"
 }

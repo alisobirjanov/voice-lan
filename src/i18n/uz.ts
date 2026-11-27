@@ -86,5 +86,12 @@ export const uz: Record<Key, string> = {
   'mic.echo': 'Exoni bostirish',
   'mic.echoHint': 'Ovoz quloqchindan emas, karnaydan chiqsa kerak.',
   'mic.agc': 'Avto-kuchaytirish',
-  'mic.agcHint': 'Ovoz balandligini tekislaydi. Balandlik «suzsa», oʻchiring.'
+  'mic.agcHint': 'Ovoz balandligini tekislaydi. Balandlik «suzsa», oʻchiring.',
+
+  'update.installing': '{version} versiyaga yangilanmoqda…',
+  'update.installingHint': 'Ilova o‘zi qayta ishga tushadi.',
+  'update.available': '{version} versiya chiqdi',
+  'update.install': 'Yangilash',
+  'update.afterParty': 'patidan chiqqandan keyin',
+  'update.failed': 'Yangilab bo‘lmadi — oldingi versiya ishlayapti'
 }

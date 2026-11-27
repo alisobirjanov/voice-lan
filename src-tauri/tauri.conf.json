@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "LAN Voice",
-  "version": "0.1.0",
+  "version": "../package.json",
   "identifier": "com.lanvoice.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -26,7 +26,24 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"]
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZDQjYzQTUzMjkyMkFEREQKUldUZHJTSXBVenEyYlB0ajFzMThGUjByNk9KL3pYK0lWZCs4S1N0OHh3SXJ1eVp2cTNjK3FEM1kK",
+      "endpoints": [
+        "https://github.com/alisobirjanov/voice-lan/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

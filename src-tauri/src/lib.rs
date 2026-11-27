@@ -109,6 +109,9 @@ fn net_send(net: State<Net>, ip: String, port: u16, payload: String) -> Result<(
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // Проверка и установка обновлений — из окна (src/stores/update.ts):
+        // там видно, в пати ли человек.
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             let net = start_net(app.handle());
             app.manage(net);

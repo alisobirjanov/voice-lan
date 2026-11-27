@@ -83,7 +83,14 @@ export const ru = {
   'mic.echo': 'Эхоподавление',
   'mic.echoHint': 'Нужно, если звук идёт из колонок, а не из наушников.',
   'mic.agc': 'Автоусиление',
-  'mic.agcHint': 'Выравнивает громкость голоса. Выключите, если громкость «плавает».'
+  'mic.agcHint': 'Выравнивает громкость голоса. Выключите, если громкость «плавает».',
+
+  'update.installing': 'Обновление до версии {version}…',
+  'update.installingHint': 'Приложение перезапустится само.',
+  'update.available': 'Вышла версия {version}',
+  'update.install': 'Обновить',
+  'update.afterParty': 'после выхода из пати',
+  'update.failed': 'Не удалось обновить — работает прежняя версия'
 }
 
 export type Key = keyof typeof ru

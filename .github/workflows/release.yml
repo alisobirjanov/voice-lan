@@ -1,0 +1,56 @@
+# Выпуск новой версии: push тега vX.Y.Z → установщик собирается на Windows,
+# подписывается ключом обновлений и кладётся в ЧЕРНОВИК выпуска вместе с
+# latest.json. После «Publish release» на GitHub все ПК подтянут обновление.
+# Нужен секрет репозитория TAURI_SIGNING_PRIVATE_KEY (см. SPEC.md, «Автообновление»).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Tag matches package.json and Cargo.toml
+        run: node scripts/check-version.mjs ${{ github.ref_name }}
+
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 11.24.0
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: src-tauri
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test
+
+      - uses: tauri-apps/tauri-action@action-v1.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: LAN Voice ${{ github.ref_name }}
+          releaseBody: |
+            Установщик для первой установки — файл `LAN.Voice_*_x64-setup.exe` ниже.
+            Уже установленные копии (с 0.2.0) обновятся сами.
+          releaseDraft: true
+          prerelease: false
+          # createUpdaterArtifacts — только здесь: локальной сборке ключ не нужен.
+          args: --config src-tauri/tauri.release.conf.json
